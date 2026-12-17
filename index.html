@@ -234,13 +234,19 @@ body.open #songb{display:block}
 /* ===== STORY ===== */
 #st{padding:50px 0 0}
 #st .h2,#st .h2s,#st .divd{padding:0 18px}
-.pc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;padding:20px calc(50% - var(--pw)/2) 8px;--pw:min(78vw,310px);scrollbar-width:none;outline:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.pc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:20px calc(50% - var(--pw)/2) 8px;--pw:min(78vw,310px);scrollbar-width:none;outline:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .pc::-webkit-scrollbar{display:none}
-.pj{flex:0 0 var(--pw);scroll-snap-align:center;position:relative;aspect-ratio:300/420;min-width:0}
+.pc.single{justify-content:center;overflow:visible;padding:18px 18px 8px;--pw:min(84vw,336px)}
+.pj-wrap{flex:0 0 var(--pw);scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;min-width:0;position:relative}
+.pj{width:100%;position:relative;aspect-ratio:300/420;min-width:0;filter:drop-shadow(0 14px 28px rgba(0,0,0,.55))}
+.pc.single .pj::before{content:"";position:absolute;inset:8% -6% 4%;border-radius:50% 50% 18px 18px;background:radial-gradient(circle at 50% 45%,rgba(255,217,138,.26),rgba(226,191,116,.07) 55%,transparent 75%);filter:blur(10px);z-index:-1;pointer-events:none}
 .pj .ph{position:absolute;left:13.3%;width:73.4%;top:26.2%;height:64.3%;border-radius:50% 50% 0 0/40.7% 40.7% 0 0;overflow:hidden;background:#2a0409}
-.pj .ph img{width:100%;height:100%;object-fit:cover}
+.pj .ph::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 22px rgba(42,4,9,.48);pointer-events:none}
+.pj .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
 .pj>img.fr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.pj .cp{position:absolute;left:0;right:0;bottom:1.5%;text-align:center;font-family:var(--f-head);font-size:17px;color:var(--gold);text-shadow:0 2px 6px #000}
+.pj-cap{margin-top:12px;padding:7px 26px 8px;border-radius:999px;border:1.5px solid var(--gold);background:linear-gradient(#7b1428,#4a0914);box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 0 0 2.5px #3b0710,inset 0 0 0 3.5px var(--gold2);text-align:center;max-width:230px}
+.pj-cap b{display:block;font-family:var(--f-name);font-weight:400;font-size:28px;line-height:1.1;color:var(--gold)}
+.pj-cap span{display:block;font-family:var(--f-head);font-size:13.5px;letter-spacing:.5px;color:#f1d9ac;margin-top:1px}
 
 /* ===== BOUBHAT ===== */
 #bb{padding:54px 18px 0}
@@ -426,10 +432,10 @@ body.open #songb{display:block}
 <!-- ===== 5. OUR STORY ===== -->
 <section class="sec idle" id="st">
   <h2 class="h2 rv">Our Story</h2>
-  <p class="h2s rv">A few moments from our journey</p>
+  <p class="h2s rv">A cherished moment from our journey</p>
   <div class="divd rv"></div>
-  <div class="pc" id="pc" tabindex="0" aria-label="Our story photos"></div>
-  <div class="nav" style="margin-top:4px"><button class="nb" id="pp" aria-label="Previous"><svg viewBox="0 0 18 18" fill="none" stroke="#e2bf74" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3L5 9l6 6"/></svg></button><button class="nb" id="pn" aria-label="Next"><svg viewBox="0 0 18 18" fill="none" stroke="#e2bf74" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l6 6-6 6"/></svg></button></div>
+  <div class="pc rv" id="pc" tabindex="0" aria-label="Our story photos"></div>
+  <div class="nav" id="stnav" style="margin-top:4px"><button class="nb" id="pp" aria-label="Previous"><svg viewBox="0 0 18 18" fill="none" stroke="#e2bf74" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3L5 9l6 6"/></svg></button><button class="nb" id="pn" aria-label="Next"><svg viewBox="0 0 18 18" fill="none" stroke="#e2bf74" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l6 6-6 6"/></svg></button></div>
   <div class="dots" id="pd"></div>
 </section>
 
@@ -809,8 +815,8 @@ const CONFIG={
   address:'Tarapur (Own Residence), Saltora-Kustholia-Deuli-Mejia Rd, Chuaberia, Tarapur, West Bengal 722143 (H444+6P4)',
   songLink:'https://www.youtube.com/watch?v=zcWqVbQmWps',      // YouTube link for "Our Song"
   songAudio:'song.mp3',     // or an MP3 data/blob URL
-  photos:[],        // up to 4 photo URLs / data URIs for "Our Story"
-  captions:['First Meeting','Heart to Heart','The Day of Blessings','A New Journey']
+  photos:['240696.jpg'],        // up to 4 photo URLs / data URIs for "Our Story"
+  captions:[{title:'Just Engaged',sub:'2nd August 2026'}]
 };
 const WEDDING=new Date('2027-01-29T19:00:00+05:30').getTime();
 
@@ -839,7 +845,10 @@ async function preload(){
   $$('[data-art]').forEach(i=>{i.src=ART[i.dataset.art]||''});
   document.documentElement.style.setProperty('--fringe',`url(${ART.fringe})`);
   buildUI();
-  await Promise.race([Promise.all($$('img[data-art]').map(i=>i.decode?i.decode().catch(()=>{}):0)),sleep(4000)]);
+  await Promise.race([Promise.all([
+    ...$$('img[data-art]').map(i=>i.decode?i.decode().catch(()=>{}):0),
+    ...$$('#pc .ph img').map(i=>i.decode?i.decode().catch(()=>{}):0)
+  ]),sleep(4000)]);
   tick();
 }
 
@@ -902,9 +911,21 @@ function buildFest(){
 
 /* ---- story: photo carousel in jharokha arches ---- */
 function buildStory(){
-  const pc=$('#pc');pc.innerHTML=CONFIG.captions.map((c,i)=>`<div class="pj"><div class="ph"><img src="${CONFIG.photos[i]||ART['vig'+i]}" alt="${c}"></div><img class="fr" src="${ART.jhar}" alt=""><div class="cp">${c}</div></div>`).join('');
-  $('#pd').innerHTML=CONFIG.captions.map(()=>'<i></i>').join('');
-  const slides=$$('.pj',pc);const stp=()=>slides[1].offsetLeft-slides[0].offsetLeft;
+  const pc=$('#pc'),nav=$('#stnav'),dots=$('#pd');
+  const items=CONFIG.photos.length?CONFIG.photos.map((src,i)=>({src,cap:CONFIG.captions[i]})):CONFIG.captions.map((cap,i)=>({src:ART['vig'+i],cap}));
+  const capHtml=c=>{if(!c)return'';if(typeof c==='string')return`<div class="pj-cap"><span>${c}</span></div>`;return`<div class="pj-cap">${c.title?`<b>${c.title}</b>`:''}${c.sub?`<span>${c.sub}</span>`:''}</div>`};
+  pc.innerHTML=items.map(({src,cap})=>{const alt=typeof cap==='string'?cap:(cap&&cap.title||'Our Story');return`<div class="pj-wrap"><div class="pj"><div class="ph"><img src="${src}" alt="${alt}"></div><img class="fr" src="${ART.jhar}" alt=""></div>${capHtml(cap)}</div>`}).join('');
+  if(items.length<=1){
+    pc.classList.add('single');nav.style.display='none';dots.style.display='none';
+    const w=$('.pj-wrap',pc);
+    if(w)[[8,14,0],[90,18,.9],[12,68,1.5],[86,66,.4]].forEach(([l,t,dl])=>{
+      const s=document.createElement('i');s.className='spk';s.style.cssText=`left:${l}%;top:${t}%;animation-delay:${dl}s`;
+      s.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10Z" fill="#fff0b8"/></svg>';w.appendChild(s);
+    });
+    return;
+  }
+  dots.innerHTML=items.map(()=>'<i></i>').join('');
+  const slides=$$('.pj-wrap',pc);const stp=()=>slides[1].offsetLeft-slides[0].offsetLeft;
   const mark=()=>{const i=clamp(Math.round(pc.scrollLeft/stp()),0,slides.length-1);$$('#pd i').forEach((d,k)=>d.classList.toggle('on',k===i))};
   pc.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});mark();
   $('#pp').onclick=()=>pc.scrollBy({left:-stp(),behavior:'smooth'});$('#pn').onclick=()=>pc.scrollBy({left:stp(),behavior:'smooth'});
